@@ -1,45 +1,37 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -e
 
-# --- Banner frutidev ---
+# --- Banner de inicio ---
 clear
 echo "========================================"
-echo "        frutidev - Lanzador Qwen        "
+echo "          frutidev - Instalador         "
 echo "========================================"
 echo ""
 
-# --- Aviso flotante ---
-termux-toast "frutidev: Cargando Qwen 2.5..." 2>/dev/null || true
+# --- Aviso flotante (toast) opcional ---
+# Muestra un mensaje emergente en pantalla mientras corre el script
+termux-toast "frutidev: Iniciando instalación..." 2>/dev/null || true
 
-# --- Menú de opciones ---
-echo "Selecciona el modo de ejecución:"
-echo "  1) Prueba rápida (una frase)"
-echo "  2) Chat interactivo (conversación)"
-echo "  3) Servidor local (API en http://127.0.0.1:8080)"
-echo ""
-read -p "Opción [1-3]: " opcion
+echo "=== 1. Actualizando el sistema ==="
+pkg update -y && pkg upgrade -y
 
-case "$opcion" in
-  1)
-    echo ""
-    echo "[frutidev] Ejecutando prueba rápida..."
-    amv-llama run -m qwen2.5-1.5b-instruct -p "Explica qué es Termux en una frase."
-    ;;
-  2)
-    echo ""
-    echo "[frutidev] Iniciando chat interactivo (escribe 'salir' para terminar)..."
-    amv-llama run -m qwen2.5-1.5b-instruct --interactive
-    ;;
-  3)
-    echo ""
-    echo "[frutidev] Iniciando servidor en http://127.0.0.1:8080 ..."
-    amv-llama serve -m qwen2.5-1.5b-instruct --host 127.0.0.1 --port 8080
-    ;;
-  *)
-    echo "Opción no válida. Saliendo."
-    exit 1
-    ;;
-esac
+echo "=== 2. Instalando Python 3.12 y dependencias ==="
+pkg install tur-repo -y
+pkg install python3.12 -y
+pkg install -y clang python-numpy nodejs termux-api
+
+echo "=== 3. Instalando amv-llamacpp ==="
+python3.12 -m pip install --upgrade pip
+python3.12 -m pip install amv-llamacpp
+
+echo "=== 4. Descargando binarios nativos ==="
+amv-llama install
+
+echo "=== 5. Descargando el modelo Qwen 2.5 1.5B ==="
+amv-llama download qwen2.5-1.5b-instruct
+
+echo "=== 6. Ejecutando prueba ==="
+amv-llama run -m qwen2.5-1.5b-instruct -p "Explica qué es Termux en una frase."
 
 # --- Aviso de finalización ---
-termux-toast "frutidev: Sesión finalizada" 2>/dev/null || true
+termux-toast "frutidev: Instalación completada" 2>/dev/null || true
