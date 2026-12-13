@@ -1,6 +1,6 @@
 # 🚀 AI Launcher para Termux
 
-![Frutidev](https://modulo-privado.vercel.app/frutidev.png)
+<img src="https://modulo-privado.vercel.app/frutidev.png" alt="FrutiDev" width="200" height="200">
 
 **Desarrollador:** FrutiDev  
 **Plataforma:** Termux (Android)  
